@@ -1,5 +1,5 @@
 // Planner – Nutzungszählung: wie viele Klicks und Sekunden ein Ablauf braucht und ob er abgebrochen wird.
-// Ohne Personenbezug: gespeichert werden nur Ablauf, Ergebnis, Klicks, Sekunden, Gerät und Einstieg (usage_log, Firma aus der Anmeldung).
+// Gespeichert werden Ablauf, Ergebnis, Klicks, Sekunden, Gerät und Einstieg (usage_log; Firma und Mitarbeiter setzt die DB aus der Anmeldung, Benutzerbezug 90 Tage).
 // Hängt sich von außen an die bestehenden Funktionen; je Fenster (#dlg, #kdlg) und für „Verschieben“ läuft höchstens ein Ablauf.
 var MS={};        // laufende Abläufe je Platz: {flow, entry, t, c, done}
 var MSE='';       // Einstieg für den nächsten Start (z. B. 'plus'), sonst der aktuelle Reiter
