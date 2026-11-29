@@ -403,6 +403,18 @@ test.describe('Einstellungen & Lizenz', () => {
     await expect(page.locator('#hd .ib.pl')).toHaveCount(0);
   });
 
+  test('Datenschutzhinweis zur Nutzungsauswertung für Admin und Mitarbeiter, Italienisch aufklappbar', async ({ page }) => {
+    for (const u of ['stefan', 'uwe']) {
+      await login(page, u);
+      await page.click('nav button[data-t="mehr"]');
+      const p = page.locator('section.pnl', { has: page.getByRole('heading', { name: 'Datenschutz' }) });
+      await expect(p).toContainText('nach 90 Tagen gelöscht');
+      await expect(p.getByText('cancellato dopo 90 giorni')).toBeHidden();
+      await p.getByText('Italiano').click();
+      await expect(p.getByText('cancellato dopo 90 giorni')).toBeVisible();
+    }
+  });
+
   test('Admin sieht Erinnerung 30 Tage vor Lizenzablauf', async ({ page }) => {
     await login(page);
     await app(page, () => { ORG.valid_until = addDays(fmt(new Date()), 10); render(); });

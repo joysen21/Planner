@@ -32,12 +32,16 @@ function render0(){mkH();
    (HRS()?'<label for="ad_h">Arbeitsstunden pro Tag</label><input id="ad_h" inputmode="decimal" style="max-width:120px" value="'+String(dayH()).replace('.',',')+'"><div class="sub">1 bis 24 Stunden, in Schritten von 0,25. Bestehende Termine behalten ihre Stunden, Tage und Uhrzeiten rechnen sich neu.</div>':'')+
    '<div class="row"><button class="b" style="flex:none" onclick="saveAd(this)">Speichern</button></div>'):'',
   bk:pnl(ic('save')+'Backup','<div class="sub">Die Daten liegen in der Datenbank und sind auf allen Geräten gleich. Hier kann eine Sicherung kopiert werden'+(adm?' – oder ein Backup der alten Handy-Version eingefügt und übernommen werden.':'.')+'</div>'+
-   '<div class="row" style="margin-top:10px"><button class="b" onclick="exp()">Backup kopieren</button>'+(adm?'<button class="b p" onclick="imp()">Einfügen &amp; übernehmen</button>':'')+'</div><textarea id="bk" rows="4" placeholder="'+(adm?'Backup hier einfügen':'')+'"></textarea>')};
+   '<div class="row" style="margin-top:10px"><button class="b" onclick="exp()">Backup kopieren</button>'+(adm?'<button class="b p" onclick="imp()">Einfügen &amp; übernehmen</button>':'')+'</div><textarea id="bk" rows="4" placeholder="'+(adm?'Backup hier einfügen':'')+'"></textarea>'),
+  ds:pnl(ic('lock')+'Datenschutz',dsec())};
   // Breitbild: zwei Spalten, in denen sich die Kästen lückenlos stapeln; Mitarbeiter über die volle Breite
-  m.innerHTML=(adm?cols(P.konto,P.lic,true)+P.ma+cols(P.hol+P.app,P.az+P.bk+P.done):cols(P.konto+P.app,P.hol+P.bk))+
+  m.innerHTML=(adm?cols(P.konto,P.lic,true)+P.ma+cols(P.hol+P.app,P.az+P.bk+P.done+P.ds):cols(P.konto+P.app,P.hol+P.bk+P.ds))+
   '<div class="mfoot">'+LOGO_H+'<span>Planner</span></div>'
  }
 }
+// Hinweis zur Nutzungsauswertung (Nutzungszählung, siehe messung.js) für alle Benutzer, Deutsch und Italienisch
+function dsec(){return '<div class="sub ds"><p>Bei der Nutzung von Planner und ERP wird zur Verbesserung der Software und zur Lizenzverwaltung erfasst, welche Abläufe du wann und auf welchem Gerätetyp ausführst (z. B. Termin anlegen, Zeit buchen). Der Bezug zu deinem Benutzerkonto wird nach 90 Tagen gelöscht. Inhalte deiner Arbeit werden nicht erfasst, und die Daten dienen nicht der Leistungskontrolle.</p></div>'+
+ '<details class="dsit" lang="it"><summary>Italiano</summary><div class="sub ds"><p>Durante l’uso di Planner ed ERP viene registrato, per migliorare il software e gestire le licenze, quali procedure esegui, quando e con quale tipo di dispositivo (ad es. creare un appuntamento, registrare un tempo). Il collegamento al tuo account utente viene cancellato dopo 90 giorni. Non vengono registrati contenuti del tuo lavoro e i dati non servono al controllo della prestazione.</p></div></details>'}
 // Als App installieren: Android/Chrome über den Installations-Dialog, iPhone über „Zum Home-Bildschirm“
 var IP=null;
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();IP=e;if(ME&&tab=='mehr')render()});
